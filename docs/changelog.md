@@ -6,6 +6,10 @@ toc: content
 
 # 更新日志
 
+## Unreleased
+
+- 修复子应用模板在生产构建中加载共享依赖时可能出现的 `default is not a function` 和 `require is not defined`。修复已同步到脚手架源码内置的 `micro-app` 模板，`gz-cli init --internal` 会在包含此变更的 CLI 版本发布后为新建子应用使用该模板。已有项目可按需同步 `scripts/micro-app-runtime.ts` 并重新构建。
+
 ## gz-cli-front 1.0.5 - 2026-11-11
 
 - 更新内置微应用模板：关闭时清理 React Root、Router、请求和会话状态，降低反复打开关闭页面时的资源累积风险。
