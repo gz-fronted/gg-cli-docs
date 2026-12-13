@@ -17,7 +17,7 @@ gz-cli --version
 
 ## 无法下载模板
 
-内网无法访问 GitHub 时，先将 CLI 更新至 `1.0.2` 或更高版本，再使用内置微应用模板：
+内网无法访问 GitHub 时，升级 CLI 后用内置模板创建主应用或微应用。
 
 ```bash
 npm install -g gz-cli-front
@@ -37,6 +37,8 @@ gz-cli init demo-app --internal
 
 ## 模板不是最新版本
 
+先执行 `gz-cli --version`。要使用 `1.0.7` 随包发布的模板，可执行 `npx gz-cli-front@1.0.7 init orders-web -i`。省略 `-i` 时会从远程仓库获取模板，内容可能与内置版本不同。
+
 内网模式使用随 CLI 发布的模板快照，需要升级 `gz-cli-front` 后再创建项目；
 `--internal` 不能与 `--refresh` 同时使用。
 
@@ -50,7 +52,9 @@ gz-cli init demo-app --refresh
 
 ## 自动安装失败
 
-生成的项目仍会保留。进入项目目录后使用选定的包管理器手动安装：
+从 `1.0.7` 起，CLI 直接显示安装日志，每 15 秒输出一次已用时间。只有耗时提示时，安装仍在进行。
+
+安装失败后，CLI 以非零状态退出并保留项目文件。根据终端错误处理网络或依赖问题，进入项目目录后重试，无需重新创建项目。以 npm 为例。
 
 ```bash
 npm install

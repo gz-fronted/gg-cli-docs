@@ -14,7 +14,8 @@ micro-app 模板使用 MSW 实现声明式 Mock。业务代码始终调用 gzFet
 | --- | --- |
 | `npm run dev` | 不启用，访问真实接口 |
 | `npm run mock` | 启用 |
-| `npm run build:sit` | 不启用 |
+| `npm run build:mock` | 启用 |
+| `npm run build:test` | 不启用 |
 | `npm run build:prod` | 不启用 |
 
 ## 声明一个接口

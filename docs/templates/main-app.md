@@ -20,6 +20,12 @@ main-app 是 Garfish 主应用模板，用于承载整体布局、注册和加�
 
 当前模板以 React 19、TypeScript 5、Vite 8、React Router 7、Zustand 5、Garfish 和 gz-ui-web 为基础。
 
+## 子应用入口与资源更新
+
+主应用占用站点根路径 `/`。测试和生产环境中，将 `VITE_MICRO_APP_REACT_ENTRY` 从示例值 `/micro-app/` 改为实际子应用目录，例如 `/orders-web/`。Garfish 使用的 `basename` 控制主应用内的导航。详见[统一端口部署](/getting-started/deployment)。
+
+部署时保留主应用和每个子应用的 `version.json`。主应用会检查自身和已上报版本的子应用，识别到新资源时提示用户刷新。选择稍后刷新后，提醒会留在页面顶部，便于先保存工作。相同资源重复构建不会触发新提醒。
+
 ## 使用建议
 
 - 业务页面优先放在对应微应用，避免主应用持续膨胀。

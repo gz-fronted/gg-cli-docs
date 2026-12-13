@@ -10,14 +10,14 @@ toc: content
 
 ## 内网无法访问 GitHub
 
-从 `gz-cli-front@1.0.2` 起，可使用随 CLI 发布的内置微应用模板：
+使用随 CLI 发布的内置模板创建项目。
 
 ```bash
 gz-cli init my-app --internal
 ```
 
-`--internal` 可简写为 `-i`。该模式不请求远程模板列表、不克隆 GitHub 仓库，也不依赖已有缓存，
-当前仅支持微应用模板。无需为模板下载配置代理或 Git 凭据。
+`--internal` 可简写为 `-i`。该模式不请求远程模板列表、不克隆 GitHub 仓库，也不依赖已有缓存。
+选择 `micro-app` 或 `main-app` 即可生成项目。无需为模板下载配置代理或 Git 凭据。
 
 CLI 与项目依赖仍需从可用的 npm 源安装；初始化时可以暂不安装依赖，之后再执行 `npm install`。
 内置模板跟随 CLI 版本更新，不能与 `--refresh` 同时使用。

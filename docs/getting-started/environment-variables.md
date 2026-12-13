@@ -6,25 +6,23 @@ toc: content
 
 # 环境变量
 
-不同命令通过 Vite mode 读取对应的 `.env.*` 文件。
+以下为 `gz-cli-front@1.0.7` 内置子应用模板的默认配置。假设创建时输入项目名 `orders-web`，CLI 会在生成项目时写入部署前缀。
 
-| 目标环境 | 命令 | 环境文件 |
-| --- | --- | --- |
-| 本地开发 / 内网开发环境 | `npm run dev` / `npm run build:dev` | `.env.development` |
-| SIT / 集成测试环境 | `npm run build:sit` | `.env.sit` |
-| 生产环境 | `npm run build` | `.env.production` |
+| 使用场景 | 命令 | 环境文件 | `VITE_BASENAME_PATH` |
+| --- | --- | --- | --- |
+| 本地开发 | `npm run dev` / `npm run dev:host` | `.env.development` | `/` |
+| 本地 Mock | `npm run mock` / `npm run mock:host` | `.env.mock` | `/` |
+| Mock 构建 | `npm run build:mock` | `.env.mock-build` | `/orders-web/` |
+| 测试构建 | `npm run build:test` | `.env.test` | `/orders-web/` |
+| 生产构建 | `npm run build` / `npm run build:prod` | `.env.production` | `/orders-web/` |
 
 ## 常用变量
 
-- `VITE_API_BASE_URL`：后端 API 的基础地址或统一前缀。
-- `VITE_API_SERVER`：前端应用部署完成后的完整访问地址，可能供主应用加载或运行配置使用。
+- `VITE_BASENAME_PATH` 控制子应用的静态资源前缀和独立运行的路由基准。修改部署目录时调整对应的环境文件，项目名和版本标识可以保持不变。
+- `VITE_MICRO_APP_REACT_ENTRY` 在主应用中指定子应用入口。本地示例为 `http://localhost:3001`，测试和生产时把示例值 `/micro-app/` 换成实际部署目录。主应用自身使用 `/`。
+- `VITE_API_BASE_URL` 指定后端接口地址或网关前缀，独立于子应用的部署目录。
 
-<div className="gz-callout gz-callout-warning">
-  <strong>注意端口</strong>
-  <p>
-    新应用必须把 <code>VITE_API_SERVER</code> 中的占位主机和端口替换为申请分配值，具体操作见<a href="/getting-started/deployment">部署</a>。
-  </p>
-</div>
+旧项目如果通过 `VITE_API_SERVER` 配置资源地址，先核对 `vite.config.ts` 中的 `base` 和独立路由设置，再按[部署指南](/getting-started/deployment)迁移。只改变量名无法更新旧代码。
 
 ## 注意事项
 

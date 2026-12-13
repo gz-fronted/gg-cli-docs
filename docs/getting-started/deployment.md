@@ -6,60 +6,54 @@ toc: content
 
 # 部署
 
-部署前先确认目标环境，再执行对应构建命令。
+同一站点的主应用使用 `/`，子应用按项目名分目录，无需单独申请部署端口。以 `orders-web` 为例，主应用首页为 `https://portal.example.com/`，子应用首页为 `https://portal.example.com/orders-web/`。
 
-| 目标环境 | 构建命令 | 发布内容 |
-| --- | --- | --- |
-| 内网开发环境 | `npm run build:dev` | `dist/` |
-| SIT / 集成测试环境 | `npm run build:sit` | `dist/` |
-| 生产环境 | `npm run build` | `dist/` |
+## 配置子应用目录和主应用入口
 
-<div className="gz-callout gz-callout-warning">
-  <strong>新应用部署前必改</strong>
-  <p>
-    模板中的 <code>VITE_API_SERVER</code> 使用占位地址和端口。申请到正式部署信息后，必须将对应环境文件改为实际分配值，不能直接沿用模板配置，也不要自行猜测。
-  </p>
-</div>
-
-## 配置申请端口
-
-`VITE_API_SERVER` 表示当前**前端应用部署到 Nginx 后的完整访问地址**，不是后端接口地址。后端 API 的基础地址或统一前缀由 `VITE_API_BASE_URL` 配置。
-
-新应用拿到申请分配的端口后，修改对应环境文件：
+以下示例适用于 `gz-cli-front@1.0.7` 的内置模板。执行 `gz-cli init orders-web -i` 并选择 `micro-app` 后，CLI 已把项目名写入子应用的构建环境文件。
 
 ```dotenv
-# .env.development
-VITE_API_SERVER=http://<DEV_HOST>:<PORT>/
+# 子应用 .env.production
+VITE_BASENAME_PATH=/orders-web/
 
-# .env.sit
-VITE_API_SERVER=http://<SIT_HOST>:<PORT>/
+# 主应用 .env.production
+VITE_MICRO_APP_REACT_ENTRY=/orders-web/
 ```
 
-- `DEV_HOST`、`SIT_HOST` 和 `PORT` 均以部署申请结果为准，公网文档不记录公司内网地址。
-- 将模板中的占位主机和端口替换为实际分配值；如部署负责人另有说明，以实际部署信息为准。
-- 开发环境和 SIT 环境可能使用相同端口，但仍应以申请结果为准。
-- 必须在执行对应环境的构建命令**之前**完成修改。已经生成的 `dist/` 不会因环境文件后续变化而自动更新。
+在测试环境改对应的 `.env.test`。如果部署目录与项目名不同，两边都填实际目录，保留首尾斜杠。主应用自身的 Vite `base` 仍为 `/`。
 
-## 推荐流程
+- **独立访问和 iframe** 使用子应用部署前缀。若菜单通过 `appHost` 和 `path` 配置，分别填 `https://portal.example.com/orders-web/` 和 `/order/list`，拼接后保留 `/orders-web/`。
+- **Garfish 挂载** 使用主应用下发的 `basename` 匹配路由。资源仍从 `/orders-web/` 加载，主应用内部导航地址不用写进子应用的 `base`。
+- **后端接口** 沿用 `VITE_API_BASE_URL` 和原网关路径，不追加项目名。
 
-```text
-申请并确认应用端口
-  → 选择目标环境
-  → 修改对应 .env.* 中的 VITE_API_SERVER
-  → 执行构建命令
-  → 发布完整 dist/
-  → 验证首页、子路由和接口地址
+## 构建和发布
+
+在子应用目录执行生产构建并检查产物。
+
+```bash
+npm run build
+node scripts/check-build.mjs
 ```
+
+测试环境用 `npm run build:test`。主应用入口配置有变化时，在主应用项目里也执行对应构建。将两边各自的 `dist/` 内容完整发布到对应目录，包括 `version.json`。
+
+例如子应用文件位于 `/srv/www/orders-web/`，可以在统一入口的 Nginx server 中加入以下配置。请按实际目录替换 `/srv/www`。
+
+```nginx
+location = /orders-web {
+    return 302 /orders-web/$is_args$args;
+}
+location ^~ /orders-web/ {
+    root /srv/www;
+    try_files $uri $uri/ /orders-web/index.html;
+}
+```
+
+`root` 指向子应用目录的上一级。刷新深层路由时应返回该子应用的入口文件。主应用保留自己的根路径回退规则。
 
 ## 部署检查
 
-- 确认 `VITE_API_SERVER` 中的占位主机和端口已替换为申请分配值。
-- 确认修改的是本次构建所读取的 `.env.*` 文件。
-- 不要把 `npm run dev` 当作服务器部署方式。
-- 确认流水线执行的命令与目标环境一致。
-- 发布本次构建生成的完整 `dist/`，不要只覆盖部分文件。
-- SPA 应配置路由回退，让刷新子路由时返回 `index.html`。
-- 二级路径部署需要同时确认构建 base、路由 basename 和微应用激活路径。
-- 发布后请求地址错误时，先检查构建命令和对应 `.env.*`，然后重新构建。
-
-`main-app` 的环境脚本可能与 `micro-app` 不同，始终以项目当前 `package.json` 为准。
+1. 独立打开子应用首页，进入实际业务路由后刷新。确认页面仍在子应用内。
+2. 从主应用菜单打开同一页面，切换标签再切回，检查登录状态和路由。
+3. 在浏览器网络面板确认 JS、CSS 和 `/orders-web/version.json` 返回正确内容。若状态为 200 却返回 HTML，检查资源前缀和回退规则。
+4. 确认接口请求沿用原网关地址。已有项目需手动迁移，升级 CLI 不会改写项目。

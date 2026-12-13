@@ -43,6 +43,12 @@ docs/            # 当前项目开发规范
 
 页面开发完成后至少验证独立运行。涉及路由、入口、全局样式或共享状态时，还需要在主应用中验证挂载、切换和卸载。
 
+## 部署路径与版本检测
+
+使用 `gz-cli init orders-web -i` 选择微应用模板，本地开发和 Mock 仍从 `/` 启动。测试、生产和 Mock 构建默认从 `/orders-web/` 加载资源。独立路由使用 `import.meta.env.BASE_URL`，挂载后使用主应用下发的 `basename`。
+
+部署完整的 `dist/`，包括 `version.json`。支持版本检测的主应用会根据子应用入口检查更新。目录调整见[环境变量](/getting-started/environment-variables)和[部署](/getting-started/deployment)。
+
 ## 模板内置能力
 
 - React、TypeScript、Vite、React Router 和 Zustand。
@@ -67,4 +73,4 @@ gz-pc 与模板的更新见[更新日志](/changelog)。已有项目不会自动
 npm run dev
 ```
 
-后端未就绪时使用 `npm run mock`。内网开发、SIT 与正式环境的构建命令见[命令行](/getting-started/commands)，日常约定见[编码规范](/getting-started/coding-standards)。
+后端未就绪时使用 `npm run mock`。Mock、测试与生产环境的构建命令见[命令行](/getting-started/commands)，日常约定见[编码规范](/getting-started/coding-standards)。
