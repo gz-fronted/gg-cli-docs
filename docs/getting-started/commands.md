@@ -13,9 +13,9 @@ toc: content
 | 命令 | 用途 | 生成 `dist` |
 | --- | --- | --- |
 | `npm run dev` | 本地开发，连接真实接口 | 否 |
-| `npm run mock` | 本地开发，使用 Mock 数据 | 否 |
-| `npm run build:dev` | 构建内网开发环境版本 | 是 |
-| `npm run build:sit` | 构建 SIT / 集成测试环境版本 | 是 |
+| `npm run mock` | 子应用本地开发，使用 Mock 数据 | 否 |
+| `npm run build:mock` | 构建启用 Mock 的子应用 | 是 |
+| `npm run build:test` | 构建测试环境版本 | 是 |
 | `npm run build` | 正式生产构建 | 是 |
 | `npm run preview` | 本地预览已经生成的构建产物 | 否 |
 | `npm run analyze` | 生产构建并分析依赖体积 | 是 |
@@ -33,6 +33,8 @@ toc: content
 npm run build
 npm run preview
 ```
+
+预览默认读取生产配置。测试构建可用 `npm run preview -- --mode test`，子应用 Mock 构建可用 `npm run preview -- --mode mock-build`。
 
 它通过 Vite Preview 在本机运行当前构建产物，适合发布前检查页面、静态资源和路由。它仍然是本地预览服务，不能作为正式服务器部署方式。
 

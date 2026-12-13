@@ -44,7 +44,7 @@ gz-cli 文档不会跟随模板的每次小改动自动同步；如果出现大�
 
 ### 修改 `.env.*` 后为什么没有生效？
 
-先确认当前命令读取的是对应 mode 的环境文件。例如 `build:sit` 对应 `.env.sit`。修改后要重启本地开发服务，或重新执行构建并重新发布 `dist`。
+先确认当前命令读取的是对应 mode 的环境文件。例如 `build:test` 对应 `.env.test`。修改后要重启本地开发服务，或重新执行构建并重新发布 `dist`。
 
 只有以 `VITE_` 开头的变量才会暴露给 Vite 客户端代码。不要把 Token、密码或其他密钥放进前端环境变量。
 
@@ -89,27 +89,21 @@ gz-cli 文档不会跟随模板的每次小改动自动同步；如果出现大�
 
 ## 构建与内网部署
 
-### 内网开发环境和 SIT 环境分别用哪个命令？
+### 测试和生产分别用哪个命令？
 
-| 目标环境 | 命令 | 构建后发布 |
-| --- | --- | --- |
-| 内网开发环境 | `npm run build:dev` | `dist/` |
-| 内网 SIT / 集成测试环境 | `npm run build:sit` | `dist/` |
-| 生产环境 | `npm run build` | `dist/` |
-
-不要把 `npm run dev` 的本地开发服务器当作内网部署服务。完整映射见[部署](/getting-started/deployment)。
+内置模板使用 `npm run build:test` 构建测试版本，使用 `npm run build` 构建生产版本。子应用需要带 Mock 的构建产物时，执行 `npm run build:mock`。各环境的命令见[环境变量](/getting-started/environment-variables)。
 
 ### 部署后请求到了错误的后端
 
 优先检查本次构建所用 `.env.*` 中的 `VITE_API_BASE_URL`，然后确认流水线实际执行的构建命令。前端地址已经写入静态资源时，修改服务器环境变量不会自动改变旧的 `dist`，必须重新构建。
 
-### `VITE_API_SERVER` 是接口地址吗？
+### 为什么主应用的 base 还是根路径？
 
-不是。`VITE_API_BASE_URL` 才是后端 API 的基础地址或前缀；`VITE_API_SERVER` 表示前端部署完成后的完整访问地址，可供运行配置或 Garfish 主应用加载使用。
+主应用占用 `/`。子应用的资源目录由 `VITE_BASENAME_PATH` 设置，例如 `/orders-web/`。主应用用 `VITE_MICRO_APP_REACT_ENTRY` 指向这个目录。接口地址由 `VITE_API_BASE_URL` 控制。
 
 ### 部署后首页能打开，刷新子路由却 404
 
-确认 Nginx 或静态资源服务已配置 SPA 路由回退，让未知页面路径回到 `index.html`。如果部署在二级目录，还要同步检查 Vite 的 `base`、React Router basename 和 Garfish 激活路径。
+检查 Nginx 的 SPA 回退。以 `/orders-web/` 为例，应回退到 `/orders-web/index.html`。回退到 `/index.html` 会打开主应用。详见[部署](/getting-started/deployment)。
 
 ### 发布后仍看到旧页面
 
@@ -123,4 +117,4 @@ gz-cli 文档不会跟随模板的每次小改动自动同步；如果出现大�
 npm run analyze
 ```
 
-查看大依赖、重复依赖和不必要的整包引入。该命令用于诊断，不替代 `build:dev`、`build:sit` 或正式构建任务。
+查看大依赖、重复依赖和不必要的整包引入。发布时按目标环境执行对应构建命令。

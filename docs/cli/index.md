@@ -46,7 +46,7 @@ gz-cli init my-app --pm npm
 gz-cli init my-app --refresh
 ```
 
-内网无法访问 GitHub 时，使用内置微应用模板：
+内网无法访问 GitHub 时，可通过 `-i` 选择内置微应用或主应用模板。
 
 ```bash
 gz-cli init my-app --internal

@@ -6,9 +6,16 @@ toc: content
 
 # 更新日志
 
-## Unreleased
+## gz-cli-front 1.0.7 - 2026-12-13
 
-- 修复子应用模板在生产构建中加载共享依赖时可能出现的 `default is not a function` 和 `require is not defined`。修复已同步到脚手架源码内置的 `micro-app` 模板，`gz-cli init --internal` 会在包含此变更的 CLI 版本发布后为新建子应用使用该模板。已有项目可按需同步 `scripts/micro-app-runtime.ts` 并重新构建。
+- 内置模板支持[统一端口部署](/getting-started/deployment)。主应用使用 `/`，子应用默认按项目名部署到 `/项目名/`。本地开发和 Mock 仍使用 `/`。
+- 内置主、子应用接入资源更新提醒。新版本上线后可选择立即刷新，或先保存工作再刷新。
+- 修复自动安装依赖时的终端闪烁。安装期间显示日志和耗时，失败后可在保留的项目目录中重试。
+- 修复子应用生产构建加载共享依赖时可能出现的 `default is not a function` 和 `require is not defined`。已有项目可同步 `scripts/micro-app-runtime.ts` 并重新构建。
+
+## gz-cli-front 1.0.6 - 2026-11-18
+
+- 内置主应用支持多标签路由同步、最近使用的面板保活和关闭时的资源清理，完善登录回跳和异常恢复。
 
 ## gz-cli-front 1.0.5 - 2026-11-11
 

@@ -19,11 +19,11 @@ gz-cli init [project-name] [options]
 | `--proxy <url>` | 为本次初始化指定 HTTP(S) 代理 | `--proxy http://proxy-host:8080` |
 | `--no-proxy` | 强制直连，不读取环境或系统代理 | `gz-cli init demo --no-proxy` |
 | `--refresh` | 忽略配置和模板缓存，强制获取远程最新内容 | `gz-cli init demo --refresh` |
-| `-i, --internal` | 使用随 CLI 发布的内置微应用模板，不访问 GitHub | `gz-cli init demo --internal` |
+| `-i, --internal` | 使用随 CLI 发布的内置主应用或微应用模板，不访问 GitHub | `gz-cli init demo --internal` |
 
 ## 内网初始化
 
-从 `gz-cli-front@1.0.2` 起，内网无法访问 GitHub 时执行：
+使用 CLI 自带的模板创建项目。
 
 ```bash
 gz-cli init demo-app --internal
@@ -31,10 +31,9 @@ gz-cli init demo-app --internal
 gz-cli init demo-app -i
 ```
 
-直接生成内置 `micro-app`，跳过远程模板列表和模板下载，无需选择模板。当前不内置主应用模板，
-内置版本随 CLI 发布更新；`--internal` 与 `--refresh` 不能同时使用。
+在模板选择中按回车使用默认的 `micro-app`，或选择 `main-app` 创建主应用。内置模板随 CLI 版本更新。`--internal` 与 `--refresh` 不能同时使用。
 
-生成项目无需访问 GitHub。CLI 和项目依赖安装仍需可用的 npm 源，可在初始化时选择暂不安装依赖，
+CLI 和项目依赖安装仍需可用的 npm 源，可在初始化时选择暂不安装依赖，
 之后使用内网配置的 npm 源执行 `npm install`。普通 `init` 仍使用原有远程模板和缓存机制。
 
 ## 兼容入口
@@ -57,6 +56,8 @@ pnpm → yarn → npm
 ```
 
 如果前两者不可用，则使用 npm。
+
+从 `1.0.7` 起，选择自动安装后，CLI 先初始化 Git，再执行安装命令。安装期间实时显示包管理器日志，每 15 秒输出已用时间。安装失败时保留生成的项目，按终端提示进入目录重试即可。
 
 ## 代理优先级
 
