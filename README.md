@@ -22,27 +22,11 @@ npm run dev
 
 构建时只将当前环境的链接写入产物；部署时选择对应目录。
 
-### 路径前缀和站点 Origin
+### 统一入口部署
 
-`DOCS_BASE`、`DOCS_ORIGIN` 对两种构建都有效。部署在二级路径时，例如：
+公网默认使用 `/`。内网用 `npm run build:internal` 构建后，将 `dist-internal/` 的内容部署到统一站点的 `/gz-cli-docs-web/`，由网关按路径分发。具体目录和配置见[文档站部署](docs/maintenance.md#文档站部署)。
 
-```powershell
-$env:DOCS_BASE='/frontend-docs/'
-npm run build:internal
-```
-
-Linux/macOS：
-
-```bash
-DOCS_BASE=/frontend-docs/ npm run build:internal
-```
-
-需要完整分享预览图地址时设置 `DOCS_ORIGIN`：
-
-```powershell
-$env:DOCS_ORIGIN='https://your-docs-domain.example'
-npm run build
-```
+`DOCS_BASE` 可覆盖构建和预览的默认路径。构建时设置 `DOCS_ORIGIN`，可为分享预览图生成完整地址。
 
 ### 本地预览
 
@@ -51,7 +35,7 @@ npm run preview
 npm run preview:internal
 ```
 
-分别预览 `dist/` 和 `dist-internal/`；默认端口为 `8000`，可通过 `PORT` 指定。
+公网预览地址为 `http://localhost:8000/`，内网为 `http://localhost:8000/gz-cli-docs-web/`。`PORT` 只用于本地预览。
 
 ## 内容更新策略
 

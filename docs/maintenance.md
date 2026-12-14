@@ -64,7 +64,27 @@ CLI 的发布与模板变更统一记录在本站[更新日志](/changelog)，`g
 
 内外网链接统一维护在 `config/environments.json` 的 `externalLinks` 中，导航和正文共用当前构建环境的配置。新增差异链接时，在两套配置中增加同名字段，正文使用 `<ExternalDocLink name="链接配置名" />` 引用。
 
-部署在二级路径时，通过 `DOCS_BASE` 设置资源前缀，并让静态服务将页面路由回退到 `index.html`。`DOCS_ORIGIN` 可指定分享预览图的站点 Origin，两种构建都支持这两个变量。请发布对应环境的产物目录。
+### 内网统一入口
+
+执行 `npm run build:internal` 后，将 `dist-internal/` 的内容完整放到网关的 `gz-cli-docs-web/` 目录下，使首页位于 `gz-cli-docs-web/index.html`。浏览器访问统一站点的 `/gz-cli-docs-web/`，文档站无需单独申请端口。
+
+以下 Nginx 示例假设文件部署在 `/srv/www/gz-cli-docs-web/`。将配置加入统一入口现有的 `server`，并替换 `/srv/www` 为实际父目录。
+
+```nginx
+location = /gz-cli-docs-web {
+    return 302 /gz-cli-docs-web/$is_args$args;
+}
+
+location ^~ /gz-cli-docs-web/ {
+    root /srv/www;
+    index index.html;
+    try_files $uri $uri/ /gz-cli-docs-web/index.html;
+}
+```
+
+发布后打开首页，再从浏览器直接访问或刷新 `/gz-cli-docs-web/changelog`。在网络面板核对 JS、CSS 是否从同一前缀加载，并检查分享图地址。
+
+公网默认使用 `/`。如需覆盖站点路径，可在构建和预览时使用同一个 `DOCS_BASE`。`DOCS_ORIGIN` 可指定分享预览图的站点 Origin。
 
 | 资源 | 当前构建环境对应地址 |
 | --- | --- |

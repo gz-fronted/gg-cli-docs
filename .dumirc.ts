@@ -7,8 +7,8 @@ if (!Object.hasOwn(environments, target)) {
 }
 const environment = environments[target as keyof typeof environments];
 
-const rawBase = process.env.DOCS_BASE ?? '/';
-const base = rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`;
+const basePath = (process.env.DOCS_BASE ?? environment.base).replace(/^\/+|\/+$/g, '');
+const base = basePath ? `/${basePath}/` : '/';
 const origin = (process.env.DOCS_ORIGIN ?? '').replace(/\/$/, '');
 const socialImage = origin ? `${origin}${base}og.png` : `${base}og.png`;
 
