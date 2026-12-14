@@ -49,13 +49,7 @@ createServer((request, response) => {
     target = join(target, 'index.html');
   }
 
-  if (!existsSync(target)) {
-    if (extname(target)) {
-      response.writeHead(404).end('Not found');
-      return;
-    }
-    target = join(root, 'index.html');
-  }
+  if (!existsSync(target)) target = join(root, 'index.html');
 
   response.writeHead(200, {
     'Cache-Control': 'no-store',
