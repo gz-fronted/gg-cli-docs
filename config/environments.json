@@ -1,11 +1,13 @@
 {
   "public": {
+    "base": "/",
     "outputPath": "dist",
     "externalLinks": {
       "gzUiWeb": "https://gz-ui-cyan.vercel.app"
     }
   },
   "internal": {
+    "base": "/gz-cli-docs-web/",
     "outputPath": "dist-internal",
     "externalLinks": {
       "gzUiWeb": "http://172.16.31.163:8549"
