@@ -73,4 +73,9 @@ gz-pc 与模板的更新见[更新日志](/changelog)。已有项目不会自动
 npm run dev
 ```
 
+本地独立开发时（`npm run dev`、`npm run dev:host`、`npm run mock`、`npm run mock:host`）可访问
+`/dev-login` 获取开发 Token（接口 `POST /gztech/oauth2/token`，Vite 开发代理默认转发至
+`http://172.16.31.163:8500`，可通过 `VITE_DEV_AUTH_PROXY_TARGET` 覆盖）；该页面与资源仅在本地
+开发生效，不会进入 Garfish 挂载或构建产物。
+
 后端未就绪时使用 `npm run mock`。Mock、测试与生产环境的构建命令见[命令行](/getting-started/commands)，日常约定见[编码规范](/getting-started/coding-standards)。
