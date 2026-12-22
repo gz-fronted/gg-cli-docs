@@ -6,6 +6,10 @@ toc: content
 
 # 更新日志
 
+## Unreleased
+
+- **微应用本地开发登录页（`/dev-login`）**。子应用模板（`gg-cli-template-micro-app`）和脚手架内置 `micro-app` 模板新增仅限本地独立开发使用的登录页 `/dev-login`，通过 `POST /gztech/oauth2/token` 获取开发 Token 并写入项目级缓存；独立开发时 HTTP 401 弹窗同步跳转至 `/dev-login`，Garfish 挂载和构建产物均不包含该页面及资源。已有微应用项目可通过 `gzfe-skills` 的 `micro-app-dev-login` 技能按步骤迁移。
+
 ## gz-cli-front 1.0.7 - 2026-12-13
 
 - **统一端口部署**。主应用仍从站点首页访问，新建的子应用可用项目名作为访问路径。新增子应用时，可以沿用已有站点的端口。已有项目可按[部署指南](/getting-started/deployment)迁移。
