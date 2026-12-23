@@ -10,21 +10,13 @@ toc: content
 
 ## 内网无法访问 GitHub
 
-使用随 CLI 发布的内置模板创建项目。
+直接运行 `gz-cli init my-app`。默认模板来自本机 npm 源。可用 `npm config get registry` 查看当前源，使用 `npm view gz-cli-template-micro-app version --prefer-online` 核对镜像中的微应用版本。
 
-```bash
-gz-cli init my-app --internal
-```
-
-`--internal` 可简写为 `-i`。该模式不请求远程模板列表、不克隆 GitHub 仓库，也不依赖已有缓存。
-选择 `micro-app` 或 `main-app` 即可生成项目。无需为模板下载配置代理或 Git 凭据。
-
-CLI 与项目依赖仍需从可用的 npm 源安装；初始化时可以暂不安装依赖，之后再执行 `npm install`。
-内置模板跟随 CLI 版本更新，不能与 `--refresh` 同时使用。
+若当前网络无法使用 npm，执行 `gz-cli init my-app --offline`，恢复网络后再进入项目执行 `npm install`。
 
 ## 仓库访问权限
 
-默认模板注册仓库和模板仓库为公共仓库，通过 HTTPS 下载，无需配置 GitHub Token 或 SSH Key。
+仅在使用 `--git` 时访问仓库。默认模板注册仓库和模板仓库为公共仓库，通过 HTTPS 下载，无需配置 GitHub Token 或 SSH Key。
 请确认本机已安装 Git，且当前网络或代理可以访问仓库。
 
 只有将配置改为私有仓库或 SSH 地址时，才需要对应的 Git 凭据或 SSH Key 和仓库读取权限。

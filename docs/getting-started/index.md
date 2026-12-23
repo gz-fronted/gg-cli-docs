@@ -39,7 +39,7 @@ gz-cli init demo-app
 
 多数业务项目选择 `micro-app`。
 
-需要使用随 CLI 发布的模板时，加上 `--internal`。
+内外网默认通过 npm 获取模板。仅使用本地缓存或内置模板时，加上 `--internal`。
 
 ```bash
 gz-cli init demo-app --internal

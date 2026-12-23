@@ -17,16 +17,9 @@ gz-cli --version
 
 ## 无法下载模板
 
-内网无法访问 GitHub 时，升级 CLI 后用内置模板创建主应用或微应用。
+先检查 `npm config get registry` 和 `npm view gz-cli-template-micro-app version --prefer-online`。主应用替换为 `gz-cli-template-main-app`。仅需离线生成文件时使用 `gz-cli init demo-app --offline`。
 
-```bash
-npm install -g gz-cli-front
-gz-cli init demo-app --internal
-```
-
-`--internal` 可简写为 `-i`，无需下载远程模板；依赖安装仍需可用的 npm 源。
-
-使用普通远程模式时，依次检查：
+仅在显式使用 `--git` 时检查以下项目。
 
 1. 本机是否已安装 Git。
 2. 当前网络或代理能否访问注册仓库和模板仓库。
@@ -37,18 +30,9 @@ gz-cli init demo-app --internal
 
 ## 模板不是最新版本
 
-先执行 `gz-cli --version`。要使用 `1.0.7` 随包发布的模板，可执行 `npx gz-cli-front@1.0.7 init orders-web -i`。省略 `-i` 时会从远程仓库获取模板，内容可能与内置版本不同。
+执行 `gz-cli --version`，确认已升级到 1.1.0 或更高版本。日常创建使用 `gz-cli init demo-app`。检查终端显示的版本和来源，`stale-cache` 或 `bundled` 表示使用了本地版本。
 
-内网模式使用随 CLI 发布的模板快照，需要升级 `gz-cli-front` 后再创建项目；
-`--internal` 不能与 `--refresh` 同时使用。
-
-普通远程模式可以强制刷新：
-
-```bash
-gz-cli init demo-app --refresh
-```
-
-如果仍不一致，请联系脚手架维护者确认模板是否已经发布。
+使用 `gz-cli init demo-app --refresh` 强制重新获取。若公司镜像尚未同步最新包，刷新本地缓存无法加速镜像同步。
 
 ## 自动安装失败
 
