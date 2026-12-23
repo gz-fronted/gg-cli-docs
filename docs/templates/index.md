@@ -19,13 +19,7 @@ toc: content
 
 ## 内网模板
 
-使用 `--internal`（简写 `-i`）选择内置模板。
-
-```bash
-gz-cli init demo-app --internal
-```
-
-按回车创建默认的 `micro-app`，或选择 `main-app` 创建主应用。内置模板随 CLI 版本更新，创建项目时无需下载远程模板。安装项目依赖仍需可用的 npm 源。
+执行 `gz-cli init demo-app`，按回车使用默认微应用模板，或选择主应用。两套模板均通过当前 npm 源独立更新。无网络时使用 `--offline`，恢复连接后安装依赖。
 
 ## 两种模板都遵循的基线
 

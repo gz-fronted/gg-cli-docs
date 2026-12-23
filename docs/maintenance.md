@@ -24,6 +24,12 @@ CLI 的发布与模板变更统一记录在本站[更新日志](/changelog)，`g
 
 纯内部重构、测试补充和不影响使用者的修复通常不需要更新本站。
 
+## 发布 CLI 和项目模板
+
+- 在对应的 gg-cli-template-micro-app 或 gg-cli-template-main-app 仓库维护模板。合入 main 后，template.yml 校验分发文件并自动发布变化的模板。仅修改 .github 下的发布工具不会触发发包。
+- 只有 CLI 功能变化时才更新 gz-cli-front 版本，合入 main 后推送与版本一致的 vX.Y.Z 标签，由 release.yml 发布。无需手动同步模板代码。
+- 三个包使用各自的 npm Trusted Publisher。发布后核对工作流结果和 npm 正式版，使用 `gz-cli init demo-app --refresh` 核对实际模板版本。
+
 ## gz-pc 与 micro-app 更新流程
 
 1. 确认 gz-pc 版本与 micro-app 适配完成，验证新建项目的请求反馈、主题和构建。
